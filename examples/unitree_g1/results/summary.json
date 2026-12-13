@@ -1,0 +1,260 @@
+{
+  "tool": "selfune-fault-check 0.1.0",
+  "model": "assets/unitree_rl_gym/resources/robots/g1_description/scene.xml",
+  "controller": "controller:G1Policy",
+  "fall_rule": {
+    "body": "pelvis",
+    "min_height": 0.45,
+    "max_tilt_deg": 60
+  },
+  "timestep_s": 0.002,
+  "fault_moments": [
+    3.0,
+    3.04,
+    3.08,
+    3.12,
+    3.16,
+    3.2,
+    3.24,
+    3.28,
+    3.32,
+    3.36,
+    3.4,
+    3.44,
+    3.48,
+    3.52,
+    3.56,
+    3.6,
+    3.64,
+    3.68,
+    3.72,
+    3.76
+  ],
+  "cycle_s": 0.8,
+  "after_fault_s": 4.0,
+  "scopes": {
+    "both_legs": [
+      "left_hip_pitch_joint",
+      "left_hip_roll_joint",
+      "left_hip_yaw_joint",
+      "left_knee_joint",
+      "left_ankle_pitch_joint",
+      "left_ankle_roll_joint",
+      "right_hip_pitch_joint",
+      "right_hip_roll_joint",
+      "right_hip_yaw_joint",
+      "right_knee_joint",
+      "right_ankle_pitch_joint",
+      "right_ankle_roll_joint"
+    ],
+    "left_leg_only": [
+      "left_hip_pitch_joint",
+      "left_hip_roll_joint",
+      "left_hip_yaw_joint",
+      "left_knee_joint",
+      "left_ankle_pitch_joint",
+      "left_ankle_roll_joint"
+    ]
+  },
+  "baseline": {
+    "fallen": false,
+    "min_height": 0.7625
+  },
+  "reactions": {
+    "both_legs/torque_off": {
+      "scope": "both_legs",
+      "reaction": "torque_off",
+      "runs": 20,
+      "falls": 20,
+      "fall_rate": 1.0,
+      "median_time_to_fall_s": 0.276,
+      "fastest_fall_s": 0.266
+    },
+    "both_legs/hold": {
+      "scope": "both_legs",
+      "reaction": "hold",
+      "runs": 20,
+      "falls": 20,
+      "fall_rate": 1.0,
+      "median_time_to_fall_s": 0.852,
+      "fastest_fall_s": 0.794
+    },
+    "both_legs/controlled_stop": {
+      "scope": "both_legs",
+      "reaction": "controlled_stop",
+      "runs": 20,
+      "falls": 0,
+      "fall_rate": 0.0,
+      "median_time_to_fall_s": null,
+      "fastest_fall_s": null
+    },
+    "left_leg_only/torque_off": {
+      "scope": "left_leg_only",
+      "reaction": "torque_off",
+      "runs": 20,
+      "falls": 20,
+      "fall_rate": 1.0,
+      "median_time_to_fall_s": 0.752,
+      "fastest_fall_s": 0.444
+    },
+    "left_leg_only/hold": {
+      "scope": "left_leg_only",
+      "reaction": "hold",
+      "runs": 20,
+      "falls": 20,
+      "fall_rate": 1.0,
+      "median_time_to_fall_s": 1.476,
+      "fastest_fall_s": 1.312
+    },
+    "left_leg_only/controlled_stop": {
+      "scope": "left_leg_only",
+      "reaction": "controlled_stop",
+      "runs": 20,
+      "falls": 0,
+      "fall_rate": 0.0,
+      "median_time_to_fall_s": null,
+      "fastest_fall_s": null
+    }
+  },
+  "reaction_time_limit": {
+    "both_legs": {
+      "safe_up_to_ms": 220,
+      "first_fall_at_ms": 240,
+      "curve": [
+        {
+          "delay_ms": 0,
+          "falls": 0,
+          "runs": 20,
+          "fall_rate": 0.0
+        },
+        {
+          "delay_ms": 50,
+          "falls": 0,
+          "runs": 20,
+          "fall_rate": 0.0
+        },
+        {
+          "delay_ms": 100,
+          "falls": 0,
+          "runs": 20,
+          "fall_rate": 0.0
+        },
+        {
+          "delay_ms": 150,
+          "falls": 0,
+          "runs": 20,
+          "fall_rate": 0.0
+        },
+        {
+          "delay_ms": 200,
+          "falls": 0,
+          "runs": 20,
+          "fall_rate": 0.0
+        },
+        {
+          "delay_ms": 220,
+          "falls": 0,
+          "runs": 20,
+          "fall_rate": 0.0
+        },
+        {
+          "delay_ms": 240,
+          "falls": 2,
+          "runs": 20,
+          "fall_rate": 0.1
+        },
+        {
+          "delay_ms": 260,
+          "falls": 20,
+          "runs": 20,
+          "fall_rate": 1.0
+        },
+        {
+          "delay_ms": 280,
+          "falls": 20,
+          "runs": 20,
+          "fall_rate": 1.0
+        }
+      ]
+    },
+    "left_leg_only": {
+      "safe_up_to_ms": 260,
+      "first_fall_at_ms": 280,
+      "curve": [
+        {
+          "delay_ms": 0,
+          "falls": 0,
+          "runs": 20,
+          "fall_rate": 0.0
+        },
+        {
+          "delay_ms": 50,
+          "falls": 0,
+          "runs": 20,
+          "fall_rate": 0.0
+        },
+        {
+          "delay_ms": 100,
+          "falls": 0,
+          "runs": 20,
+          "fall_rate": 0.0
+        },
+        {
+          "delay_ms": 150,
+          "falls": 0,
+          "runs": 20,
+          "fall_rate": 0.0
+        },
+        {
+          "delay_ms": 200,
+          "falls": 0,
+          "runs": 20,
+          "fall_rate": 0.0
+        },
+        {
+          "delay_ms": 220,
+          "falls": 0,
+          "runs": 20,
+          "fall_rate": 0.0
+        },
+        {
+          "delay_ms": 240,
+          "falls": 0,
+          "runs": 20,
+          "fall_rate": 0.0
+        },
+        {
+          "delay_ms": 260,
+          "falls": 0,
+          "runs": 20,
+          "fall_rate": 0.0
+        },
+        {
+          "delay_ms": 280,
+          "falls": 1,
+          "runs": 20,
+          "fall_rate": 0.05
+        },
+        {
+          "delay_ms": 300,
+          "falls": 2,
+          "runs": 20,
+          "fall_rate": 0.1
+        },
+        {
+          "delay_ms": 400,
+          "falls": 6,
+          "runs": 20,
+          "fall_rate": 0.3
+        },
+        {
+          "delay_ms": 500,
+          "falls": 8,
+          "runs": 20,
+          "fall_rate": 0.4
+        }
+      ]
+    }
+  },
+  "runtime_s": 76.8
+}

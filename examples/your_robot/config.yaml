@@ -1,0 +1,31 @@
+# Copy this folder, point it at your robot, and run:  faultcheck run config.yaml --out results
+model: path/to/your_robot_scene.xml   # MJCF with a floor; torque (<motor>) actuators
+keyframe: null                        # optional: name of a keyframe to start from
+
+controller:
+  class: controller:MyController      # module:Class, module path relative to this folder
+  args: {}
+
+fall:
+  body: pelvis                        # body whose height and tilt decide a fall
+  min_height: 0.45                    # metres; set to roughly 60% of normal standing height
+  max_tilt_deg: 60
+
+timing:
+  warmup: 3.0                         # seconds of normal operation before the first fault
+  cycle: 0.8                          # length of one gait cycle (or task cycle)
+  phases: 20                          # fault moments spread across that cycle
+  after_fault: 4.0                    # how long to watch after each fault
+
+faults:                               # named groups of actuators that fault together
+  all_legs: all
+  # left_leg: [left_hip_pitch, left_knee, left_ankle]
+
+reactions: [torque_off, hold, controlled_stop]
+
+hold:                                 # drive-level PD used by 'hold' (scalar or one per actuator)
+  kp: 150
+  kd: 4
+
+reaction_time:
+  delays_ms: [0, 50, 100, 150, 200, 250, 300, 400, 500]

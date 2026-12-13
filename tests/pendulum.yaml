@@ -1,0 +1,9 @@
+model: pendulum.xml
+keyframe: tilted
+controller: {class: "pendulum_controller:UprightPD"}
+fall: {body: tip, min_height: 0.5, max_tilt_deg: 60}
+timing: {warmup: 0.5, cycle: 0.4, phases: 4, after_fault: 2.0}
+faults: {all: all}
+reactions: [torque_off, hold, controlled_stop]
+hold: {kp: 60, kd: 8}
+reaction_time: {delays_ms: [0, 100, 200, 400, 800, 1200]}

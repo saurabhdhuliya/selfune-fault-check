@@ -1,0 +1,13 @@
+<mujoco model="test inverted pendulum">
+  <option timestep="0.002"/>
+  <worldbody>
+    <geom type="plane" size="2 2 0.1"/>
+    <body name="pole" pos="0 0 0">
+      <joint name="hinge" type="hinge" axis="0 1 0" damping="0.01"/>
+      <geom type="capsule" fromto="0 0 0 0 0 1" size="0.03" mass="1"/>
+      <body name="tip" pos="0 0 1"><geom type="sphere" size="0.05" mass="1"/></body>
+    </body>
+  </worldbody>
+  <actuator><motor name="hinge_motor" joint="hinge" gear="1"/></actuator>
+  <keyframe><key name="tilted" qpos="0.05"/></keyframe>
+</mujoco>

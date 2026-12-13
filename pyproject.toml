@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "selfune-fault-check"
+version = "0.1.0"
+description = "Inject joint-drive faults into a MuJoCo robot and measure what makes it fall: fall rate per fault reaction and the drive's reaction-time limit."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "Saurabh Dhuliya, Selfune AI"}]
+requires-python = ">=3.9"
+dependencies = ["mujoco>=3.0", "numpy", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+g1 = ["torch"]
+
+[project.scripts]
+faultcheck = "faultcheck.cli:main"
+
+[tool.setuptools]
+packages = ["faultcheck"]
