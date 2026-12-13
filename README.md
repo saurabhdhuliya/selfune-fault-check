@@ -11,6 +11,8 @@ This tool injects joint-drive faults into your robot in MuJoCo, at many moments 
 
 You run it on your own machine with your own model and controller. Nothing is uploaded anywhere.
 
+Results page: [huggingface.co/spaces/saurabhdhuliya/robot-fault-check](https://huggingface.co/spaces/saurabhdhuliya/robot-fault-check)
+
 ![Same fault, three reactions](docs/safe_state_divergence.gif)
 
 ## Result on the Unitree G1 (included example)
